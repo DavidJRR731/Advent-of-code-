@@ -1,2 +1,2 @@
 # Advent-of-code-
-Repositorio para el calendario de adviento con los problemas a empezar 
+Repositorio para el calendario de adviento con los problemas a entregar
