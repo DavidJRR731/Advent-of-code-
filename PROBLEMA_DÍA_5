@@ -1,0 +1,79 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <queue>
+#include <unordered_set>
+#include <algorithm>
+
+using namespace std;
+
+struct Estado {
+    int valor;
+    int pasos;
+};
+
+int main() {
+    vector<string> botones = {"+9", "*9", "/2", "1->9", "oct", "bksp"};
+
+    queue<Estado> cola;
+    unordered_set<int> visitados;
+    cola.push({0, 0});
+    visitados.insert(0);
+
+    while (!cola.empty()) {
+        Estado actual = cola.front();
+        cola.pop();
+
+        if (actual.pasos < 3) {
+            for (const string& btn : botones) {
+                int siguiente = actual.valor;
+
+                if (btn == "+9") {
+                    if (siguiente == 0) siguiente = 9;
+                    else siguiente = stoi(to_string(siguiente) + "9");
+                }
+                else if (btn == "*9") {
+                    siguiente = siguiente * 9;
+                }
+                else if (btn == "/2") {
+                    siguiente = siguiente / 2;
+                }
+                else if (btn == "1->9") {
+                    string s = to_string(siguiente);
+                    for (char& c : s) {
+                        if (c == '1') c = '9';
+                    }
+                    siguiente = stoi(s);
+                }
+                else if (btn == "oct") {
+                    if (siguiente == 0) {
+                        siguiente = 0;
+                    } else {
+                        string octal = "";
+                        int temp = siguiente;
+                        while (temp > 0) {
+                            octal += to_string(temp % 8);
+                            temp /= 8;
+                        }
+                        reverse(octal.begin(), octal.end());
+                        siguiente = stoi(octal);
+                    }
+                }
+                else if (btn == "bksp") {
+                    siguiente = siguiente / 10;
+                }
+                visitados.insert(siguiente);
+                cola.push({siguiente, actual.pasos + 1});
+            }
+        }
+    }
+
+    int suma = 0;
+    for (int num : visitados) {
+        suma += num;
+    }
+
+    cout << "Suma total: " << suma << endl;
+
+    return 0;
+}
