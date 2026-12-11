@@ -50,15 +50,16 @@ long long resolv(const string& programa) {
 }
 
 int main() {
-   
-    vector<pair<string, long long>> ejemplos = { {"obbvb", 16}, {"roygbv", 11}, {"vbgyor", 30}, {"vvvvvv", 35} };
+    string programa;
 
-    cout << "--- Verificacion con ejemplos ---" << endl;
-
-    for (const auto& ej : ejemplos) {
-        long long resultado = resolv(ej.first);
-        cout << "Programa: " << ej.first << " | Calculado: " << resultado << " | Esperado: " << ej.second << endl;
+    if (!(cin >> programa)) {
+        return 1;
     }
+
+    long long distancia = resolv(programa);
+
+    cout << "--- PARTE 1 ---\n"
+         << "Distancia total: " << distancia << endl;
 
     return 0;
 }
