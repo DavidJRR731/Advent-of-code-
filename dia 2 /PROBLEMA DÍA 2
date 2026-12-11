@@ -1,0 +1,64 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <fstream>
+
+using namespace std;
+
+int colorAIndice(char c) {
+    switch (c) {
+        case 'r': return 0;
+        case 'o': return 1;
+        case 'y': return 2;
+        case 'g': return 3;
+        case 'b': return 4;
+        case 'v': return 5;
+        default:  return -1;
+    }
+}
+
+// Calculo distancia
+int distMem(int a, int b, vector<vector<int>>& T) {
+    if (T[a][b] == -1) {
+        if (b > a) {
+            T[a][b] = b - a;
+        } else {
+            T[a][b] = 6 - (a - b);
+        }
+    }
+    return T[a][b];
+}
+
+// Resolver problema
+long long resolv(const string& programa) {
+    int n = programa.length();
+
+    vector<vector<int>> T(6, vector<int>(6, -1));
+
+    vector<int> P(n + 1);
+    P[0] = 0;
+    for (int i = 0; i < n; ++i) {
+        P[i + 1] = colorAIndice(programa[i]);
+    }
+
+    vector<long long> M(n + 1, 0);
+    for (int i = 1; i <= n; ++i) {
+        M[i] = M[i - 1] + distMem(P[i - 1], P[i], T);
+    }
+
+    return M[n];
+}
+
+int main() {
+   
+    vector<pair<string, long long>> ejemplos = { {"obbvb", 16}, {"roygbv", 11}, {"vbgyor", 30}, {"vvvvvv", 35} };
+
+    cout << "--- Verificacion con ejemplos ---" << endl;
+
+    for (const auto& ej : ejemplos) {
+        long long resultado = resolv(ej.first);
+        cout << "Programa: " << ej.first << " | Calculado: " << resultado << " | Esperado: " << ej.second << endl;
+    }
+
+    return 0;
+}
