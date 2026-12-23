@@ -1,4 +1,4 @@
-# DECLARACIÓN DEL USO DE IA 
+DECLARACIÓN DEL USO DE IA 
 Grupo / Integrantes: Grupo 8
 - David Joaquín Renart Romagosa
 - Hugo Ruipérez Escribano
