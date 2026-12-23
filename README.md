@@ -2,7 +2,8 @@
 Repositorio para el calendario de adviento 2026 con los problemas a entregar
 
 ## Problemas a entregar : 
-Día 1: La técnica que se emplea en este problema es el uso de la tabla Hash. Este problema se entrega para que se revise su implementación de tabla Hash. La motivación para entregar este problema es que fue de los primeros para ponernos a prueba con el reto , además de que era sencillo de resolver y cumplíamos uno de los bloques de la entrega. La forma de compilarlo es una vez con el acceso a la terminal , introducir el problema en la terminal ,luego poner un salto de línea y ejecutar control z , de esta manera termina la compilación y imprime los resultados por pantalla.
+### Día 1: 
+La técnica que se emplea en este problema es el uso de la tabla Hash. Este problema se entrega para que se revise su implementación de tabla Hash. La motivación para entregar este problema es porque es un caso claro de frecuencias donde el uso de la tabla hash evita la búsqueda lineal y repetida. La forma de compilarlo es una vez con el acceso a la terminal , introducir el problema en la terminal ,luego poner un salto de línea y ejecutar control z , de esta manera termina la compilación y imprime los resultados por pantalla.
 
 Día 5: La técnica que se emplea en este problema son los Grafos, modelando cada número de la pantalla del microondas como un estado y aplicando un recorrido en anchura (BFS) para obtener los valores distintos alcanzables. Este problema se entrega para que se evalúe el uso de grafos en la exploración de estados. La motivación para elegirlo fue, primero, para la evaluación del uso de grafos , además de que el funcionamiento de los botones encaja bien en una búsqueda por niveles con cola y conjunto de visitados, sin necesitar construir un grafo explícito previo.
 
