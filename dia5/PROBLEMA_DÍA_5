@@ -7,30 +7,30 @@
 
 using namespace std;
 
-struct Estado {
+struct Estado { // Representa un nodo del grafo implícito: número en pantalla y pulsaciones usadas
     int valor;
     int pasos;
 };
 
 int main() {
-    vector<string> botones = {"+9", "*9", "/2", "1->9", "oct", "bksp"};
+    vector<string> botones = {"+9", "*9", "/2", "1->9", "oct", "bksp"}; // Conjunto de botones disponibles (definen las transiciones entre estados)
 
-    queue<Estado> cola;
-    unordered_set<int> visitados;
-    cola.push({0, 0});
+    queue<Estado> cola; // Cola FIFO para explorar por niveles (BFS)
+    unordered_set<int> visitados; // Registra los valores distintos ya alcanzados
+    cola.push({0, 0}); // Estado inicial: pantalla en 0 con 0 pulsaciones
     visitados.insert(0);
 
-    while (!cola.empty()) {
+    while (!cola.empty()) { // Recorrido en anchura (BFS) sobre los estados alcanzables
         Estado actual = cola.front();
         cola.pop();
 
-        if (actual.pasos < 3) {
+        if (actual.pasos < 3) { // Solo expande el estado si aún no se han alcanzado las 3 pulsaciones
             for (const string& btn : botones) {
                 int siguiente = actual.valor;
 
-                if (btn == "+9") {
-                    if (siguiente == 0) siguiente = 9;
-                    else siguiente = stoi(to_string(siguiente) + "9");
+                if (btn == "+9") { // Aplica la transición correspondiente según el botón pulsado
+                    if (siguiente == 0) siguiente = 9; // Añade el dígito '9' al final del número (si es 0, pasa a 9)
+                    else siguiente = stoi(to_string(siguiente) + "9"); 
                 }
                 else if (btn == "*9") {
                     siguiente = siguiente * 9;
@@ -38,14 +38,14 @@ int main() {
                 else if (btn == "/2") {
                     siguiente = siguiente / 2;
                 }
-                else if (btn == "1->9") {
+                else if (btn == "1->9") { // Sustituye cada dígito '1' por un '9'
                     string s = to_string(siguiente);
                     for (char& c : s) {
                         if (c == '1') c = '9';
                     }
                     siguiente = stoi(s);
                 }
-                else if (btn == "oct") {
+                else if (btn == "oct") { // Convierte el valor actual a base 8 y lo guarda como dígitos decimales
                     if (siguiente == 0) {
                         siguiente = 0;
                     } else {
@@ -55,14 +55,14 @@ int main() {
                             octal += to_string(temp % 8);
                             temp /= 8;
                         }
-                        reverse(octal.begin(), octal.end());
+                        reverse(octal.begin(), octal.end()); // Ordena los restos del dígito más significativo al menor
                         siguiente = stoi(octal);
                     }
                 }
-                else if (btn == "bksp") {
+                else if (btn == "bksp") { // Borra el último dígito mediante división entera entre 10
                     siguiente = siguiente / 10;
                 }
-                visitados.insert(siguiente);
+                visitados.insert(siguiente); // Registra el nuevo valor y lo encola para el siguiente nivel
                 cola.push({siguiente, actual.pasos + 1});
             }
         }
