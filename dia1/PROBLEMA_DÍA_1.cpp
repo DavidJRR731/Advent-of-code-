@@ -1,9 +1,8 @@
 #include <iostream>
 #include <climits>
-
 using namespace std;
 
-struct Nodo {
+struct Nodo { // Nodo de lista enlazada para resolver colisiones por encadenamiento
     long long id;
     int freq;
     Nodo* siguiente;
@@ -17,16 +16,16 @@ struct Nodo {
 
 class TablaHash {
 public:
-    static const int CAPACIDAD = 10007;
+    static const int CAPACIDAD = 10007; // Tamaño primo para distribuir mejor las claves y reducir colisiones
     Nodo* cubetas[CAPACIDAD];
 
     TablaHash() {
         for (int i = 0; i < CAPACIDAD; i++) {
-            cubetas[i] = nullptr;
+            cubetas[i] = nullptr; // Inicializa todas las cubetas vacías
         }
     }
 
-    ~TablaHash() {
+    ~TablaHash() { // Libera la memoria dinámica de todas las listas al destruir la tabla
         for (int i = 0; i < CAPACIDAD; i++) {
             Nodo* actual = cubetas[i];
             while (actual != nullptr) {
@@ -37,26 +36,27 @@ public:
         }
     }
 
-    int funcionHash(long long clave) {
+    int funcionHash(long long clave) { 
         int indice = clave % CAPACIDAD;
         if (indice < 0) {
-            indice += CAPACIDAD;
+            indice += CAPACIDAD; // Corrige el índice si el ID es negativo
+        }
         }
         return indice;
     }
 
-    int& operator[](long long clave) {
+    int& operator[](long long clave) { // Devuelve referencia a freq para poder hacer tabla_frecuencias[id]++ directamente
         int indice = funcionHash(clave);
         Nodo* actual = cubetas[indice];
 
-        while (actual != nullptr) {
+        while (actual != nullptr) { // Si el ID ya está en la cubeta, devuelve su contador existente
             if (actual->id == clave) {
                 return actual->freq;
             }
             actual = actual->siguiente;
         }
 
-        Nodo* nuevo = new Nodo(clave, 0);
+        Nodo* nuevo = new Nodo(clave, 0); // Si es nuevo, se inserta al principio de la cubeta en O(1)
         nuevo->siguiente = cubetas[indice];
         cubetas[indice] = nuevo;
 
@@ -69,7 +69,7 @@ int main() {
 
     long long id_actual;
 
-    while (cin >> id_actual) {
+    while (cin >> id_actual) { // Lee e incrementa frecuencias hasta recibir fin de entrada (EOF)
         tabla_frecuencias[id_actual]++;
     }
 
@@ -87,7 +87,7 @@ int main() {
             int freq = actual->freq;
 
             
-            if (freq > freq1) {
+            if (freq > freq1) { // Actualiza el top 3 de mayor frecuencia desplazando los puestos inferiores
                 id3 = id2;   freq3 = freq2;
                 id2 = id1;   freq2 = freq1;
                 id1 = id;    freq1 = freq;
@@ -101,7 +101,7 @@ int main() {
             }
 
             
-            if (freq < min_freq1) {
+            if (freq < min_freq1) { // Actualiza el top 3 de menor frecuencia desplazando los puestos inferiores
                 min_id3 = min_id2;   min_freq3 = min_freq2;
                 min_id2 = min_id1;   min_freq2 = min_freq1;
                 min_id1 = id;        min_freq1 = freq;
@@ -118,7 +118,7 @@ int main() {
         }
     }
 
-    if (freq3 == -1) {
+    if (freq3 == -1) { // Verifica que existan al menos 3 IDs distintos
         cout << "Error: Se necesitan al menos 3 IDs distintos en la entrada.\n";
         return 1;
     }
